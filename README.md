@@ -18,8 +18,8 @@ I enjoy developing C++ projects and applying programming concepts to practical p
 
 ### 🔗 Connect With Me
 
-- **GitHub:** [https://github.com/hamid-fastian](https://github.com/hamid-fastian)
-- **LinkedIn:** [https://www.linkedin.com/in/malik-hamid-raza-9338693a8/](https://www.linkedin.com/in/malik-hamid-raza-9338693a8/)
+- **GitHub:** [hamid-fastian](https://github.com/hamid-fastian)
+- **LinkedIn:** [Malik Hamid Raza](https://www.linkedin.com/in/malik-hamid-raza-9338693a8/)
 
 ## 🛠️ Technologies Used
 
@@ -30,13 +30,13 @@ I enjoy developing C++ projects and applying programming concepts to practical p
 
 ## 🧩 Data Structures
 
-| Data Structure       | Purpose                                    | Status      |
-| -------------------- | ------------------------------------------ | ----------- |
-| Queue                | FIFO-based collection request management   | Completed   |
-| Circular Linked List | Circular data management                   | In Progress |
-| Heap                 | Priority-based processing                  | Planned     |
-| Graph                | Location representation and route planning | Planned     |
-| Hash Table           | Efficient data lookup                      | Planned     |
+| Data Structure | Purpose | Status |
+|---|---|---|
+| Queue | FIFO-based collection request management | Completed |
+| Circular Linked List | Circular data management | In Progress |
+| Heap | Priority-based processing | Planned |
+| Graph | Location representation and route planning | In Progress |
+| Hash Table | Efficient data lookup | Planned |
 
 ## 📌 Project Modules
 
@@ -54,7 +54,7 @@ Implemented operations include:
 
 - Enqueue
 - Dequeue
-- Front
+- Front (Peek)
 - IsEmpty
 - Display
 - Size
@@ -69,7 +69,24 @@ Designed for priority-based processing of collection requests.
 
 ### 4. Graph
 
-Designed to represent locations and support route-planning operations.
+Responsible for representing locations and supporting route-planning operations.
+
+**Implemented features:**
+
+- Adjacency List Representation
+- Weighted Undirected Graph
+- Edge Insertion with Weights
+- Display Weighted Adjacency List
+- Breadth-First Search (BFS)
+- Depth-First Search (DFS)
+- Cycle Detection using BFS
+
+**Upcoming features:**
+
+- Connected Components
+- Directed Graph Implementation
+- Dijkstra's Shortest Path Algorithm
+- Route Optimization for Waste Collection
 
 ### 5. Hash Table
 
@@ -77,13 +94,19 @@ Designed to provide efficient data storage and retrieval.
 
 ## 📂 Project Structure
 
-The repository will be organized into separate modules to maintain clean code, readability, and easier collaboration.
+The repository is being organized into separate modules to maintain clean code, readability, and easier collaboration.
 
-Each module will contain its relevant header files, implementation files, and testing files.
+Each module contains its relevant header files, implementation files, and testing files.
 
 ## 🚀 Project Status
 
 The project is under development. Individual data structure modules are being implemented and tested before integration into the complete EcoSort system.
+
+- **Queue:** Completed and tested.
+- **Circular Linked List:** In Progress.
+- **Heap:** Planned.
+- **Graph:** Approximately 60% implemented.
+- **Hash Table:** Planned.
 
 ---
 
