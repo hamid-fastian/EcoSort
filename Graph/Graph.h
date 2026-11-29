@@ -5,7 +5,26 @@
 #include<vector>
 #include<queue>
 #include<stack>
+#include<climits>
 using namespace std;
+
+class PriorityQueue {
+private:
+    int* values;
+    int* priorities;
+    int capacity;
+    int count;
+
+public:
+    PriorityQueue(int size);
+    bool isEmpty();
+    bool isFull();
+    void insert(int value, int priority);
+    int deleteHighest();
+    ~PriorityQueue();
+};
+
+
 
 class Graph {
 private:
@@ -19,5 +38,6 @@ public:
     void bfs();
     void dfs();
     bool Cycle();
+    vector<int> dijkstra(int src);
     ~Graph();
 };
