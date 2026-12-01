@@ -24,8 +24,6 @@ public:
     ~PriorityQueue();
 };
 
-
-
 class Graph {
 private:
     list<pair<int, int>>* l;
@@ -39,5 +37,6 @@ public:
     void dfs();
     bool Cycle();
     vector<int> dijkstra(int src);
+    vector<int> shortestPath(int src, int dest);
     ~Graph();
 };
