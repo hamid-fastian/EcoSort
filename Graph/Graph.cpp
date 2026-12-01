@@ -1,5 +1,5 @@
-#include "Graph.h"
 
+#include "Graph.h"
 
 Graph::Graph(int V)
 {
@@ -154,7 +154,6 @@ bool Graph::Cycle()
     return false;
 }
 
-
 vector<int> Graph::dijkstra(int src)
 {
     if (src < 0 || src >= V)
@@ -208,7 +207,93 @@ vector<int> Graph::dijkstra(int src)
     return dist;
 }
 
+// Find shortest route between two vertices
+vector<int> Graph::shortestPath(int src, int dest)
+{
+    if (src < 0 || src >= V || dest < 0 || dest >= V)
+    {
+        cout << "Invalid Source or Destination\n";
+        return {};
+    }
 
+    vector<int> dist(V, INT_MAX);
+    vector<int> parent(V, -1);
+    vector<bool> visited(V, false);
+
+    int E = 0;
+
+    for (int i = 0; i < V; i++)
+    {
+        E += l[i].size();
+    }
+
+    E /= 2;
+
+    PriorityQueue pq(2 * E + 1);
+
+    dist[src] = 0;
+    pq.insert(src, 0);
+
+    while (!pq.isEmpty())
+    {
+        int u = pq.deleteHighest();
+
+        if (visited[u])
+        {
+            continue;
+        }
+
+        visited[u] = true;
+
+        for (pair<int, int> neighbour : l[u])
+        {
+            int v = neighbour.first;
+            int wt = neighbour.second;
+
+            if (!visited[v] && dist[u] != INT_MAX &&
+                dist[u] + wt < dist[v])
+            {
+                dist[v] = dist[u] + wt;
+                parent[v] = u;
+
+                pq.insert(v, dist[v]);
+            }
+        }
+    }
+
+    // Destination cannot be reached
+    if (dist[dest] == INT_MAX)
+    {
+        return {};
+    }
+
+    // Reconstruct path using parent array
+    vector<int> path;
+
+    int current = dest;
+
+    while (current != -1)
+    {
+        path.push_back(current);
+        current = parent[current];
+    }
+
+    // Reverse path manually
+    int start = 0;
+    int end = path.size() - 1;
+
+    while (start < end)
+    {
+        int temp = path[start];
+        path[start] = path[end];
+        path[end] = temp;
+
+        start++;
+        end--;
+    }
+
+    return path;
+}
 
 Graph::~Graph()
 {
