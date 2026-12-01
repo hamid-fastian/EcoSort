@@ -1,34 +1,30 @@
 #pragma once
 #include<iostream>
 #include<iomanip>
+#include"CollectionRequest.h"
 using namespace std;
-
-struct CollectionRequest {
-	int RequestId;
-	int BinId;
-	int locationId;
-};
 
 class Node {
 public:
-	CollectionRequest c;
-	Node* next;
-	Node(int ReqId,int BId,int LocId);
+    CollectionRequest* c;
+    Node* next;
+    Node(CollectionRequest* req);
 };
 
 class Queue {
 private:
-	Node* front;
-	Node* rare;
-	int count;
-public:
-	Queue();
-	bool isEmpty();
-	void Enqueue(int ReqId, int BId, int LocId);
-	CollectionRequest Dequeue();
-	CollectionRequest Peek();
-	int Size();
-	void Display();
-	~Queue();
-};
+    Node* front;
+    Node* rare;
+    int count;
 
+public:
+    Queue();
+    bool isEmpty();
+    void Enqueue(CollectionRequest* req);
+    CollectionRequest* Dequeue();
+    CollectionRequest* Peek();
+    void Remove(int reqId);
+    int Size();
+    void Display();
+    ~Queue();
+};
