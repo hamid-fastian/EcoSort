@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSort — Intelligent Waste Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout" id="appLayout">
+    <!-- Persistent Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" fill="url(#sideEcoGrad)" opacity="0.16" />
+            <path d="M12 26C12 17.5 18 11 29 11C29 21 23 28 14 28" stroke="url(#sideEcoGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 28L20 20" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="sideEcoGrad" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#86efac" />
+                <stop offset="1" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">EcoSort</span>
+          <span class="brand-tag">Smart City Suite</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="home">
+          <span class="nav-icon">🏠</span>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-page="classify">
+          <span class="nav-icon">♻️</span>
+          <span>Classify Waste</span>
+        </button>
+        <button class="nav-item" data-page="requests">
+          <span class="nav-icon">📋</span>
+          <span>Collection Requests</span>
+          <span class="nav-badge" id="navPendingBadge">0</span>
+        </button>
+        <button class="nav-item" data-page="routes">
+          <span class="nav-icon">🗺️</span>
+          <span>Map &amp; Routes</span>
+        </button>
+        <button class="nav-item" data-page="analytics">
+          <span class="nav-icon">📊</span>
+          <span>Analytics</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="eco-mini-pill">
+          <span class="pulse-dot" id="serviceStatusDot"></span>
+          <span id="serviceStatusLabel">System Online</span>
+        </div>
+        <button class="nav-item nav-logout" id="btnLogout">
+          <span class="nav-icon">🚪</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="mobile-header">
+        <span class="brand-name">EcoSort</span>
+        <button class="btn-emerald-sm" id="mobileMenuBtn">Menu</button>
+      </header>
+
+      <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+      <!-- 1. HOME DASHBOARD -->
+      <section class="page-view active" id="page-home">
+        <!-- Hero Welcome Banner -->
+        <div class="card hero-banner">
+          <div class="hero-skyline" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-text">
+              <h1>Welcome to EcoSort!</h1>
+              <p class="hero-subtitle">A Cleaner City, A Greener Tomorrow</p>
+              <div class="hero-kpis">
+                <div class="hero-kpi-pill">
+                  <span class="kpi-ico">🍃</span>
+                  <div>
+                    <span class="kpi-lbl">Total Collected</span>
+                    <strong class="kpi-val" id="heroTotalTons">2.5 Tons</strong>
+                  </div>
+                </div>
+                <div class="hero-kpi-pill">
+                  <span class="kpi-ico">♻️</span>
+                  <div>
+                    <span class="kpi-lbl">Recycle Rate</span>
+                    <strong class="kpi-val" id="heroRecycleRate">92%</strong>
+                  </div>
+                </div>
+                <div class="hero-kpi-pill">
+                  <span class="kpi-ico">📌</span>
+                  <div>
+                    <span class="kpi-lbl">Active Requests</span>
+                    <strong class="kpi-val" id="heroActiveRequests">0</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-bins-art" aria-hidden="true">
+              <svg viewBox="0 0 250 135" fill="none">
+                <rect x="20" y="34" width="60" height="84" rx="8" fill="#16a34a" />
+                <rect x="15" y="24" width="70" height="14" rx="5" fill="#22c55e" />
+                <circle cx="50" cy="76" r="14" fill="rgba(255,255,255,0.22)" />
+                <text x="50" y="81" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">♻</text>
+
+                <rect x="95" y="28" width="62" height="90" rx="8" fill="#0284c7" />
+                <rect x="90" y="18" width="72" height="14" rx="5" fill="#38bdf8" />
+                <circle cx="126" cy="74" r="15" fill="rgba(255,255,255,0.24)" />
+                <text x="126" y="79" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">♻</text>
+
+                <rect x="172" y="36" width="58" height="82" rx="8" fill="#eab308" />
+                <rect x="167" y="26" width="68" height="14" rx="5" fill="#facc15" />
+                <circle cx="201" cy="76" r="14" fill="rgba(255,255,255,0.24)" />
+                <text x="201" y="81" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">♻</text>
+              </svg>
+              <div class="go-green-badge">Go Green... 🌿</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions Row -->
+        <div class="quick-actions-grid">
+          <button class="quick-action-card" data-goto="classify">
+            <span class="qa-icon">♻️</span>
+            <div class="qa-text">
+              <strong>Classify Waste</strong>
+              <span>Scan or test items &amp; find the right bin</span>
+            </div>
+            <span class="qa-arrow">→</span>
+          </button>
+
+          <button class="quick-action-card" data-goto="requests">
+            <span class="qa-icon">📋</span>
+            <div class="qa-text">
+              <strong>Collection Requests</strong>
+              <span>Submit pickups &amp; dispatch city trucks</span>
+            </div>
+            <span class="qa-arrow">→</span>
+          </button>
+
+          <button class="quick-action-card" data-goto="routes">
+            <span class="qa-icon">🗺️</span>
+            <div class="qa-text">
+              <strong>Map &amp; Routes</strong>
+              <span>Explore city map &amp; shortest routes</span>
+            </div>
+            <span class="qa-arrow">→</span>
+          </button>
+
+          <button class="quick-action-card" data-goto="analytics">
+            <span class="qa-icon">📊</span>
+            <div class="qa-text">
+              <strong>Analytics &amp; Impact</strong>
+              <span>Track waste streams &amp; CO₂ savings</span>
+            </div>
+            <span class="qa-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- Home Bottom Row: City Overview, Eco Points & Notifications -->
+        <div class="home-bottom-grid">
+          <div class="card card-widget">
+            <div class="card-pill-header">
+              <span class="pill-ico">📍</span>
+              <span>City Fleet &amp; Route Snapshot</span>
+              <button class="pill-action" data-goto="routes">Open Map →</button>
+            </div>
+            <div class="snapshot-body">
+              <div class="snapshot-stat-grid">
+                <div class="snap-tile">
+                  <span class="snap-lbl">Collection Points</span>
+                  <strong id="homeSnapBins">5</strong>
+                </div>
+                <div class="snap-tile">
+                  <span class="snap-lbl">Available Trucks</span>
+                  <strong id="homeSnapTrucks">3 / 3</strong>
+                </div>
+                <div class="snap-tile">
+                  <span class="snap-lbl">Pending Queue</span>
+                  <strong id="homeSnapPending">0</strong>
+                </div>
+                <div class="snap-tile">
+                  <span class="snap-lbl">Completed Today</span>
+                  <strong id="homeSnapCompleted">0</strong>
+                </div>
+              </div>
+              <div class="snapshot-route-strip">
+                <span class="muted-label">Latest Route:</span>
+                <strong id="homeSnapRouteText">Ready to dispatch next priority pickup</strong>
+                <button class="btn-emerald-sm" id="btnHomeQuickDispatch">⚡ Dispatch Next</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-widget points-card">
+            <div class="card-pill-header">
+              <span class="pill-ico">🏆</span>
+              <span>Eco Points &amp; Rewards</span>
+            </div>
+            <div class="points-body">
+              <div class="trophy-glow">🏆</div>
+              <div class="points-earned" id="ecoPointsDisplay">150 Eco Points</div>
+              <div class="points-sub" id="ecoPointsLast">+50 Eco Points · Eco Champion</div>
+              <div class="points-bar-wrap">
+                <div class="points-bar-fill" id="ecoRankProgress" style="width: 65%;"></div>
+              </div>
+              <span class="points-next" id="ecoNextReward">50 pts to Green Hero Badge</span>
+            </div>
+          </div>
+
+          <div class="card card-widget">
+            <div class="card-pill-header">
+              <span class="pill-ico">🔔</span>
+              <span>Notifications</span>
+            </div>
+            <ul class="notif-list" id="homeNotifList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CLASSIFY WASTE -->
+      <section class="page-view" id="page-classify">
+        <div class="page-header-bar">
+          <div>
+            <h2>Waste Classification</h2>
+            <p>Upload a photo or select a waste item to inspect classification confidence and recommended disposal bin.</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card pad-card">
+            <h3>Select or Upload Waste Item</h3>
+            <div class="upload-dropzone" id="classifyDropzone">
+              <input type="file" id="classifyFileInput" accept="image/*" hidden />
+              <div class="scan-frame-lg">
+                <div class="scan-corner tl"></div>
+                <div class="scan-corner tr"></div>
+                <div class="scan-corner bl"></div>
+                <div class="scan-corner br"></div>
+                <div class="scan-emoji-lg" id="classifyPreviewEmoji">🧴</div>
+                <img id="classifyPreviewImg" class="hidden" alt="Uploaded waste item preview" />
+              </div>
+              <p><strong>Drop or upload a waste photo</strong> or test a preset item below</p>
+              <button type="button" class="btn-emerald-sm" id="btnPickUpload">Choose Image File</button>
+            </div>
+            <div class="sample-grid" id="classifySampleGrid"></div>
+          </div>
+
+          <div class="card pad-card">
+            <h3>Classification Result</h3>
+            <div class="class-detail-panel">
+              <div class="class-big-badge">
+                <span id="clsDetailEmoji" class="cls-emoji">🧴</span>
+                <div>
+                  <span class="muted-label">Detected Waste Category</span>
+                  <h4 id="clsDetailCategory">Plastic</h4>
+                </div>
+                <span class="conf-chip" id="clsDetailConf">96% Confidence</span>
+              </div>
+
+              <div>
+                <div class="conf-bar-labels">
+                  <span>Model Confidence</span>
+                  <strong id="clsDetailConfPct">96%</strong>
+                </div>
+                <div class="progress-track lg">
+                  <div class="progress-fill" id="clsDetailBar" style="width: 96%;"></div>
+                </div>
+              </div>
+
+              <div class="info-kv-grid">
+                <div class="info-kv">
+                  <span>Dispose In</span>
+                  <div id="clsDetailBinBadge" class="bin-color-pill bin-blue" style="margin-top:4px;display:inline-block;">🗑️ Blue Bin</div>
+                </div>
+                <div class="info-kv">
+                  <span>Reward Earned</span>
+                  <strong style="color:#fde047;">+15 Eco Points</strong>
+                </div>
+              </div>
+
+              <p class="cls-tip" id="clsDetailTip">Rinse container and crush to save space before placing it in the Blue Bin.</p>
+
+              <div class="classify-actions-row">
+                <button class="btn-emerald" id="btnTestAgain">+15 pts · Verify &amp; Award Points</button>
+                <button class="btn-outline-eco" id="btnScheduleFromClassify">🚚 Request Pickup for This Item →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. COLLECTION REQUESTS -->
+      <section class="page-view" id="page-requests">
+        <div class="page-header-bar">
+          <div>
+            <h2>Collection Requests</h2>
+            <p>Submit new waste pickup requests, monitor queue status, and dispatch the nearest available collection truck.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-emerald" id="btnDispatchHighestPage">⚡ Dispatch Highest Priority</button>
+          </div>
+        </div>
+
+        <div class="req-workspace-grid">
+          <!-- Submit Collection Request Card -->
+          <div class="card card-widget">
+            <div class="card-pill-header">
+              <span class="pill-ico">📋</span>
+              <span>Submit Collection Request</span>
+            </div>
+            <div class="submit-card-body vertical">
+              <form id="pageRequestForm" class="request-form-light">
+                <div class="form-field-row">
+                  <label for="pageWasteType">Select Waste Type:</label>
+                  <select id="pageWasteType" class="light-select">
+                    <option value="Plastic">♻️ Plastic</option>
+                    <option value="Paper">📄 Paper</option>
+                    <option value="Glass">🍾 Glass</option>
+                    <option value="Metal">🥫 Metal</option>
+                    <option value="Organic">🍃 Organic</option>
+                    <option value="E-Waste">🔋 E-Waste</option>
+                    <option value="General Waste">🗑️ General Waste</option>
+                  </select>
+                </div>
+
+                <div class="form-field-row">
+                  <label>Priority:</label>
+                  <div class="priority-seg" id="pagePrioritySeg">
+                    <button type="button" class="prio-btn" data-prio="Low">Low</button>
+                    <button type="button" class="prio-btn active" data-prio="Medium">Medium</button>
+                    <button type="button" class="prio-btn" data-prio="High">High</button>
+                  </div>
+                </div>
+
+                <div class="form-field-row">
+                  <label for="pageLocationInput">Location / Block:</label>
+                  <input
+                    type="text"
+                    id="pageLocationInput"
+                    list="locationSuggestions"
+                    class="light-input"
+                    placeholder="e.g. Area A or Block 3, Sector B"
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="btn-submit-eco">➤ Submit Request</button>
+              </form>
+
+              <div class="submitted-confirm-box" id="pageConfirmBox">
+                <div class="confirm-check">✓</div>
+                <strong id="pageConfirmTitle">Ready for Pickup</strong>
+                <p id="pageConfirmMsg">Your request will be added to the collection queue and prioritized automatically.</p>
+              </div>
+            </div>
+
+            <div class="fleet-mini-section padded-sub">
+              <h4>Collection Fleet Status</h4>
+              <div id="pageFleetList" class="fleet-cards-list"></div>
+            </div>
+          </div>
+
+          <!-- Request Management Queue Table -->
+          <div class="card card-widget">
+            <div class="card-pill-header">
+              <span class="pill-ico">📑</span>
+              <span>Request Management Queue</span>
+              <span class="pill-count-header" id="pageReqCountBadge">0 Requests</span>
+            </div>
+            <div class="queue-table-wrap tall">
+              <table class="eco-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Location</th>
+                    <th>Waste Type</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Truck</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pageQueueBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MAP & ROUTES -->
+      <section class="page-view" id="page-routes">
+        <div class="page-header-bar">
+          <div>
+            <h2>City Map &amp; Route Explorer</h2>
+            <p>Inspect connected collection points, explore shortest city routes, and manage active truck dispatches.</p>
+          </div>
+        </div>
+
+        <div class="routes-page-grid">
+          <div class="card pad-card">
+            <div class="card-row-head">
+              <h3>Interactive City Map</h3>
+              <span class="muted-label">Drag locations to adjust layout · Click a location to set route start</span>
+            </div>
+
+            <div class="light-map-surface lg-map">
+              <svg id="routesMapSvg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet"></svg>
+              <div class="map-legend-floating">
+                <span><i class="leg-dot green"></i> Collection Points</span>
+                <span><i class="leg-line blue"></i> Collection Route</span>
+                <span><i class="leg-dot truck"></i> Truck Location</span>
+              </div>
+            </div>
+
+            <!-- Route Explorer Controls -->
+            <div class="route-explorer-panel">
+              <div class="explorer-controls">
+                <div class="field-group">
+                  <label for="explorerFromSelect">Start Location</label>
+                  <select id="explorerFromSelect" class="dark-select"></select>
+                </div>
+                <div class="field-group">
+                  <label for="explorerToSelect">Destination Location</label>
+                  <select id="explorerToSelect" class="dark-select"></select>
+                </div>
+                <div class="field-group">
+                  <label for="explorerRequestSelect">Or Explore Active Request</label>
+                  <select id="explorerRequestSelect" class="dark-select"></select>
+                </div>
+                <button class="btn-emerald" id="btnExploreRoute">🧭 Explore Route</button>
+              </div>
+
+              <div class="optimized-summary-grid" id="routeSummaryPanel">
+                <div class="opt-steps-card">
+                  <span class="opt-heading" id="routeSummaryTitle">Optimized Route Order</span>
+                  <ol class="route-steps-list" id="routeSummarySteps"></ol>
+                </div>
+                <div class="opt-metrics-col">
+                  <div class="route-metric-tile">
+                    <span>Total Distance</span>
+                    <strong id="routeSummaryDist">—</strong>
+                  </div>
+                  <div class="route-metric-tile">
+                    <span>Estimated Time</span>
+                    <strong id="routeSummaryTime">—</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="routes-side-col">
+            <div class="card pad-card">
+              <h3>Connected Locations &amp; Roads</h3>
+              <div id="routeNeighborsList" class="neighbors-list"></div>
+            </div>
+
+            <div class="card pad-card">
+              <h3>Add Location or Road</h3>
+              <form id="formAddLocation" class="dark-form">
+                <div class="form-row-2">
+                  <input type="text" id="newLocName" placeholder="Location (e.g. Block 6)" required />
+                  <select id="newLocWaste">
+                    <option value="Plastic">Plastic</option>
+                    <option value="Paper">Paper</option>
+                    <option value="Glass">Glass</option>
+                    <option value="Metal">Metal</option>
+                    <option value="Organic">Organic</option>
+                    <option value="E-Waste">E-Waste</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-emerald-sm full">+ Add Collection Point</button>
+              </form>
+
+              <form id="formAddRoad" class="dark-form mt-12">
+                <div class="form-row-3">
+                  <select id="addRoadFrom"></select>
+                  <select id="addRoadTo"></select>
+                  <input type="number" id="addRoadDist" min="1" value="4" placeholder="km" required />
+                </div>
+                <button type="submit" class="btn-outline-eco full">+ Connect Road (km)</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ANALYTICS -->
+      <section class="page-view" id="page-analytics">
+        <div class="page-header-bar">
+          <div>
+            <h2>Analytics &amp; Reports</h2>
+            <p>Waste distribution, environmental impact metrics, and daily collection trends across the city.</p>
+          </div>
+        </div>
+
+        <div class="analytics-page-grid">
+          <div class="card pad-card">
+            <h3>Waste Distribution</h3>
+            <div class="analytics-big-donut">
+              <svg id="pageDonutSvg" viewBox="0 0 160 160" class="donut-svg-lg"></svg>
+              <ul class="donut-legend lg" id="pageDonutLegend"></ul>
+            </div>
+          </div>
+
+          <div class="card pad-card">
+            <h3>Eco Impact</h3>
+            <div class="impact-cards-col">
+              <div class="impact-tile">
+                <span class="impact-ico lg">🌳</span>
+                <div>
+                  <strong id="pageImpactTons">2.5 Tons</strong>
+                  <span>of Waste Managed</span>
+                </div>
+              </div>
+              <div class="impact-tile">
+                <span class="impact-ico lg">🌱</span>
+                <div>
+                  <strong id="pageImpactCo2">≈ 6.3 Tons</strong>
+                  <span>CO₂ Reduced</span>
+                </div>
+              </div>
+              <div class="impact-tile">
+                <span class="impact-ico lg">🏆</span>
+                <div>
+                  <strong id="pageEcoPoints">150 Eco Points</strong>
+                  <span>Community Rewards Earned</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad-card span-2">
+            <div class="card-row-head">
+              <h3>Weekly Collection Trends (Tons Collected)</h3>
+              <span class="pill-count" id="trendTotalLabel">Live Activity</span>
+            </div>
+            <div class="trends-chart" id="analyticsTrendBars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SETTINGS -->
+      <section class="page-view" id="page-settings">
+        <div class="page-header-bar">
+          <div>
+            <h2>Settings &amp; Preferences</h2>
+            <p>Manage collector fleet, system preferences, server connectivity, and demo dataset resets.</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card pad-card">
+            <h3>System Status &amp; Preferences</h3>
+            <div class="settings-status-row">
+              <span>Server Connection</span>
+              <span class="eco-mini-pill">
+                <span class="pulse-dot" id="settingsStatusDot"></span>
+                <span id="settingsStatusText">Connected to http://localhost:8080</span>
+              </span>
+            </div>
+            <label class="toggle-row">
+              <input type="checkbox" id="prefAutoRoute" checked />
+              <span>Automatically highlight dispatched routes on City Map</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="prefSoundToast" checked />
+              <span>Show real-time pickup &amp; completion notifications</span>
+            </label>
+
+            <div class="settings-actions">
+              <button class="btn-emerald" id="btnSettingsResetDemo">↻ Restore Default Demo City Data</button>
+              <button class="btn-danger-outline" id="btnSettingsResetEmpty">🗑️ Clear All Locations &amp; Requests</button>
+            </div>
+          </div>
+
+          <div class="card pad-card">
+            <h3>Fleet Management</h3>
+            <form id="formAddTruck" class="dark-form">
+              <div class="form-row-2">
+                <input type="text" id="newTruckDriver" placeholder="Driver Name (e.g. Bilal)" required />
+                <select id="newTruckStartBin"></select>
+              </div>
+              <button type="submit" class="btn-emerald full">+ Register Collection Truck</button>
+            </form>
+            <div class="fleet-mini-section">
+              <h4>Registered Fleet</h4>
+              <div id="settingsFleetList" class="fleet-cards-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-brand">
+          <span>🌿</span>
+          <strong>EcoSort</strong>
+        </div>
+        <div class="footer-slogan">Smart Classification &nbsp;•&nbsp; Efficient Collection &nbsp;•&nbsp; Greener Planet</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Logout Overlay -->
+  <div class="logout-overlay hidden" id="logoutOverlay">
+    <div class="logout-modal">
+      <div class="logout-icon">🌿</div>
+      <h2>Signed Out of EcoSort</h2>
+      <p>Your city collection requests and fleet schedule remain active.</p>
+      <button class="btn-emerald" id="btnSignBackIn">Sign Back In</button>
+    </div>
+  </div>
+
+  <datalist id="locationSuggestions"></datalist>
+  <script src="app.js"></script>
+</body>
+</html>

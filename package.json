@@ -1,0 +1,10 @@
+{
+  "name": "ecosort-project-ds",
+  "version": "1.0.0",
+  "description": "EcoSort Smart Waste Collection Data Structures Frontend & C++ Bridge",
+  "main": "bridge_server.js",
+  "scripts": {
+    "build:cpp": "g++ -std=c++17 -O2 bridge.cpp Graph.cpp Hash_tables.cpp Heap.cpp Queue.cpp Linked_List.cpp -o ecosort_bridge.exe",
+    "start": "node bridge_server.js"
+  }
+}
