@@ -2,11 +2,19 @@
 
 \<div align="center">
 
-&#x20; \<h1>♻️ EcoSort\</h1>   \<h3>Smart Waste Management System\</h3>
+&#x20; \<h1>♻️ EcoSort\</h1>
+&#x20; \<h3>Smart Waste Management System\</h3>
 
-&#x20; \<p>     An intelligent waste management solution powered by     \<b>C++ and Data Structures & Algorithms.\</b>   \</p>
+&#x20; \<p>
+&#x20;   An intelligent waste management solution powered by
+&#x20;   \<b>C++ and Data Structures & Algorithms.\</b>
+&#x20; \</p>
 
-&#x20; \<p>     \<img src="[https://img.shields.io/badge/Language-C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white](https://img.shields.io/badge/Language-C++-00599C?style=for-the-badge\&logo=cplusplus\&logoColor=white)" />     \<img src="[https://img.shields.io/badge/Domain-DSA-2E8B57?style=for-the-badge](https://img.shields.io/badge/Domain-DSA-2E8B57?style=for-the-badge)" />     \<img src="[https://img.shields.io/badge/Status-Completed-28A745?style=for-the-badge](https://img.shields.io/badge/Status-Completed-28A745?style=for-the-badge)" />   \</p>
+&#x20; \<p>
+&#x20;   \<img src="[https://img.shields.io/badge/Language-C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white](https://img.shields.io/badge/Language-C++-00599C?style=for-the-badge\&logo=cplusplus\&logoColor=white)" />
+&#x20;   \<img src="[https://img.shields.io/badge/Domain-DSA-2E8B57?style=for-the-badge](https://img.shields.io/badge/Domain-DSA-2E8B57?style=for-the-badge)" />
+&#x20;   \<img src="[https://img.shields.io/badge/Status-Completed-28A745?style=for-the-badge](https://img.shields.io/badge/Status-Completed-28A745?style=for-the-badge)" />
+&#x20; \</p>
 
 &#x20; \<p>     \<a href="[https://github.com/hamid-fastian/EcoSort](https://github.com/hamid-fastian/EcoSort)">       \<strong>Explore Repository\</strong>     \</a>   \</p>
 
@@ -261,18 +269,7 @@ Throughout the development of EcoSort, the following concepts were applied:
 - Graph representation and traversal techniques.
 - Priority-based request processing.
 - Integration of multiple data structures.
-- Collaborative development using Git and GitHub.
-
-## 👨‍💻 Team Contributions
-
-EcoSort was developed collaboratively by:
-
-| Team Member          | Contributions                                                                                                      |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Malik Hamid Raza** | Queue implementation, Graph algorithms, Dijkstra's shortest-path algorithm, route planning, and system integration |
-| **Furqan Mahmood**   | Circular Linked List and collection management contributions                                                       |
-
-Both team members contributed to developing and integrating the project modules.
+- Version control and collaborative development using Git and GitHub.
 
 ## 📚 Learning Outcomes
 
@@ -283,15 +280,17 @@ This project provided practical experience in:
 - Managing dynamic data using pointers and linked structures.
 - Implementing priority-based operations using heaps.
 - Understanding hashing and efficient data retrieval.
-- Solving graph-related problems using BFS, DFS, and Dijkstra's algorithm.
-- Integrating multiple modules into a complete system.
-- Working collaboratively with Git and GitHub.
+- Solving graph problems using BFS, DFS, and Dijkstra's algorithm.
+- Integrating multiple modules into a complete application.
+- Understanding modular software development.
 
 ---
 
 ## 📌 Project Status
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Project-Completed-success?style=for-the-badge](https://img.shields.io/badge/Project-Completed-success?style=for-the-badge)" /> \</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Project-Completed-success?style=for-the-badge](https://img.shields.io/badge/Project-Completed-success?style=for-the-badge)" />
+\</p>
 
 **EcoSort is a completed academic project** demonstrating the practical implementation and integration of Data Structures and Algorithms using C++.
 
